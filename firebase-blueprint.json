@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and IDE preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL."
+        },
+        "preferredTheme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Preferred IDE theme."
+        },
+        "editorFontSize": {
+          "type": "integer",
+          "description": "Code editor font size in sp."
+        },
+        "sandboxEndpointUrl": {
+          "type": "string",
+          "description": "Optional custom sandbox runner HTTPS URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["userId", "displayName", "preferredTheme", "editorFontSize", "createdAt", "updatedAt"]
+    },
+    "CodeProject": {
+      "title": "CodeProject",
+      "description": "A user coding project workspace.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project display name."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional project summary."
+        },
+        "primaryLanguage": {
+          "type": "string",
+          "enum": ["HTML", "CSS", "JAVASCRIPT", "PYTHON", "JAVA", "C", "CPP", "JSON", "SQL"],
+          "description": "Primary project language."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project was last updated."
+        }
+      },
+      "required": ["userId", "name", "primaryLanguage", "createdAt", "updatedAt"]
+    },
+    "ProjectNode": {
+      "title": "ProjectNode",
+      "description": "A file or folder inside a coding project.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Parent project ID."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "Parent folder ID or empty string for root."
+        },
+        "name": {
+          "type": "string",
+          "description": "File or folder name."
+        },
+        "folder": {
+          "type": "boolean",
+          "description": "True if this node is a folder."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["HTML", "CSS", "JAVASCRIPT", "PYTHON", "JAVA", "C", "CPP", "JSON", "SQL", "FOLDER"],
+          "description": "Syntax language identifier."
+        },
+        "content": {
+          "type": "string",
+          "description": "Source code text content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when node was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when node was last updated."
+        }
+      },
+      "required": ["userId", "projectId", "name", "folder", "language", "content", "createdAt", "updatedAt"]
+    },
+    "ProjectVersion": {
+      "title": "ProjectVersion",
+      "description": "Immutable snapshot of project files for version history restore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Parent project ID."
+        },
+        "label": {
+          "type": "string",
+          "description": "Version label."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Optional change note."
+        },
+        "snapshotPayload": {
+          "type": "string",
+          "description": "Serialized project files snapshot."
+        },
+        "fileCount": {
+          "type": "integer",
+          "description": "Number of files in snapshot."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when snapshot was created."
+        }
+      },
+      "required": ["userId", "projectId", "label", "snapshotPayload", "fileCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and IDE settings."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CodeProject" },
+      "description": "User coding projects."
+    },
+    "/users/{userId}/projects/{projectId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/ProjectNode" },
+      "description": "Files and folders belonging to a project."
+    },
+    "/users/{userId}/projects/{projectId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/ProjectVersion" },
+      "description": "Saved version history snapshots for a project."
+    }
+  }
+}

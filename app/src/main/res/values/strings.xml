@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">CodeStudio</string>
+    <string name="tagline">Build Your Code. Anywhere.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="welcome_subtitle">Write, preview, debug, and sync multi-language coding projects across devices with built-in Gemini AI assistance.</string>
+    <string name="explorer_title">Explorer</string>
+    <string name="run_code">Run</string>
+    <string name="save_snapshot">Save</string>
+    <string name="ai_assistant">AI Assistant</string>
+    <string name="terminal_preview">Preview</string>
+    <string name="terminal_console">Console</string>
+    <string name="settings_title">IDE Settings</string>
+    <string name="version_history">Version History</string>
+    <string name="sign_out">Sign Out</string>
+</resources>
