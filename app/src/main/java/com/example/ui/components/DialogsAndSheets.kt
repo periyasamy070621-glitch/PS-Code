@@ -363,10 +363,10 @@ fun IdeSettingsDialog(
                 OutlinedTextField(
                     value = endpoint,
                     onValueChange = { endpoint = it.take(300) },
-                    label = { Text("Sandbox Runner API URL") },
-                    placeholder = { Text("https://emkc.org/api/v2/piston/execute") },
+                    label = { Text("Custom Sandbox API URL (Optional)") },
+                    placeholder = { Text("https://your-runner.example.com/execute") },
                     supportingText = {
-                        Text("Accepts Piston v2 or FastAPI isolated Docker runner endpoints for Python, Java, C, and C++.")
+                        Text("Optional: Leave blank to use the built-in Python 3 engine (supports input()) and C/C++/Java cloud compiler. Or enter your own FastAPI / Piston endpoint.")
                     },
                     singleLine = true,
                     modifier = Modifier

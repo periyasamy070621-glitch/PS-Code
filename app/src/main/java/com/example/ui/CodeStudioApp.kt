@@ -364,15 +364,25 @@ private fun IdeWorkspaceScreen(
                             BottomOutputPanel(
                                 isExpanded = state.isBottomPanelExpanded,
                                 activeTab = state.bottomPanelTab,
+                                activeLanguage = activeFile?.resolvedLanguage(),
+                                isRunningCode = state.isRunningCode,
                                 webPreviewHtml = state.webPreviewHtml,
                                 webPreviewNonce = state.webPreviewNonce,
+                                pythonRunRequest = state.pythonRunRequest,
+                                stdinText = state.stdinText,
                                 consoleEntries = state.consoleEntries,
                                 requiresSandboxConfig = state.requiresSandboxConfig,
                                 onToggleExpanded = { viewModel.setBottomPanelExpanded(!state.isBottomPanelExpanded) },
                                 onSelectTab = { viewModel.selectBottomPanelTab(it) },
                                 onRefreshPreview = { viewModel.runActiveProject(files) },
                                 onClearConsole = { viewModel.clearConsole() },
+                                onStdinChange = { viewModel.onStdinChanged(it) },
                                 onWebConsoleMessage = { lvl, msg -> viewModel.appendConsole(lvl, msg) },
+                                onPythonStatus = { viewModel.onPythonStatus(it) },
+                                onPythonStdout = { viewModel.onPythonStdout(it) },
+                                onPythonStderr = { viewModel.onPythonStderr(it) },
+                                onPythonFinished = { nonce, elapsed -> viewModel.onPythonFinished(nonce, elapsed) },
+                                onCancelRun = { viewModel.cancelRunningCode() },
                                 onAskAiToFix = {
                                     showAiPanel = true
                                     viewModel.askAiToFixLastError(files)

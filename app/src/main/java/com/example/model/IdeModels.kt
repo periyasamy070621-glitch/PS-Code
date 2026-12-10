@@ -94,6 +94,12 @@ data class ExecutionResult(
     val requiresSandboxConfig: Boolean = false
 )
 
+data class PythonRunRequest(
+    val nonce: Int,
+    val fileName: String,
+    val code: String
+)
+
 enum class AiRole {
     USER,
     ASSISTANT

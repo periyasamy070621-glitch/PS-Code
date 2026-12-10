@@ -89,11 +89,15 @@ class ExecutionRepository {
         return doc
     }
 
+    @Volatile
+    private var cachedWandboxCompilers: Map<String, String> = emptyMap()
+
     suspend fun executeCode(
         language: CodeLanguage,
         activeFile: ProjectNode,
         allFiles: List<ProjectNode>,
-        sandboxEndpointUrl: String
+        sandboxEndpointUrl: String,
+        stdin: String = ""
     ): ExecutionResult = withContext(Dispatchers.IO) {
         val start = System.currentTimeMillis()
         when (language) {
@@ -110,21 +114,17 @@ class ExecutionRepository {
 
             CodeLanguage.SQL -> {
                 if (sandboxEndpointUrl.isNotBlank()) {
-                    executeRemoteSandbox(sandboxEndpointUrl, language, activeFile, start)
+                    executeRemoteSandbox(sandboxEndpointUrl, language, activeFile, stdin, start)
                 } else {
                     validateSqlLocally(activeFile.content, start)
                 }
             }
 
             CodeLanguage.PYTHON, CodeLanguage.JAVA, CodeLanguage.C, CodeLanguage.CPP -> {
-                if (sandboxEndpointUrl.isBlank()) {
-                    ExecutionResult(
-                        stderr = "Sandbox Runner endpoint is not configured.\nOpen IDE Settings -> Sandbox Runner API URL to connect an isolated FastAPI or Piston v2 runner (e.g. https://your-runner.example.com/execute).",
-                        executionTimeMs = System.currentTimeMillis() - start,
-                        requiresSandboxConfig = true
-                    )
+                if (sandboxEndpointUrl.isNotBlank()) {
+                    executeRemoteSandbox(sandboxEndpointUrl, language, activeFile, stdin, start)
                 } else {
-                    executeRemoteSandbox(sandboxEndpointUrl, language, activeFile, start)
+                    executeWithWandbox(language, activeFile.content, stdin, start)
                 }
             }
         }
@@ -174,10 +174,116 @@ class ExecutionRepository {
         }
     }
 
+    private fun resolveWandboxCompiler(language: CodeLanguage): String {
+        val langKey = when (language) {
+            CodeLanguage.PYTHON -> "Python"
+            CodeLanguage.JAVA -> "Java"
+            CodeLanguage.C -> "C"
+            CodeLanguage.CPP -> "C++"
+            else -> return ""
+        }
+        cachedWandboxCompilers[langKey]?.let { return it }
+
+        val discovered = runCatching {
+            val req = Request.Builder()
+                .url("https://wandbox.org/api/list.json")
+                .get()
+                .build()
+            httpClient.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching emptyMap()
+                val arr = JSONArray(resp.body?.string().orEmpty())
+                val bestByLang = mutableMapOf<String, String>()
+                for (i in 0 until arr.length()) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    val lang = obj.optString("language")
+                    val name = obj.optString("name")
+                    if (lang.isBlank() || name.isBlank()) continue
+                    val isPreferred = when (lang) {
+                        "Python" -> name.startsWith("cpython-") && !name.contains("head")
+                        "Java" -> name.startsWith("openjdk-") && !name.contains("head")
+                        "C" -> name.startsWith("gcc-") && !name.contains("head")
+                        "C++" -> name.startsWith("gcc-") && !name.contains("head")
+                        else -> false
+                    }
+                    if (!bestByLang.containsKey(lang) || isPreferred) {
+                        bestByLang[lang] = name
+                    }
+                }
+                bestByLang
+            }
+        }.getOrDefault(emptyMap())
+
+        if (discovered.isNotEmpty()) {
+            cachedWandboxCompilers = discovered
+            discovered[langKey]?.let { return it }
+        }
+
+        return when (language) {
+            CodeLanguage.PYTHON -> "cpython-3.12.7"
+            CodeLanguage.JAVA -> "openjdk-jdk-22+36"
+            CodeLanguage.C -> "gcc-13.2.0-c"
+            CodeLanguage.CPP -> "gcc-13.2.0"
+            else -> ""
+        }
+    }
+
+    private fun executeWithWandbox(
+        language: CodeLanguage,
+        code: String,
+        stdin: String,
+        startMs: Long
+    ): ExecutionResult {
+        return try {
+            val compiler = resolveWandboxCompiler(language)
+            val payload = JSONObject().apply {
+                put("compiler", compiler)
+                put("code", code)
+                if (stdin.isNotEmpty()) {
+                    put("stdin", stdin)
+                }
+            }
+            val body = payload.toString().toRequestBody("application/json; charset=utf-8".toMediaType())
+            val request = Request.Builder()
+                .url("https://wandbox.org/api/compile.json")
+                .post(body)
+                .build()
+
+            httpClient.newCall(request).execute().use { response ->
+                val raw = response.body?.string().orEmpty()
+                val elapsed = System.currentTimeMillis() - startMs
+                if (!response.isSuccessful) {
+                    return ExecutionResult(
+                        stderr = "Runner HTTP ${response.code}: ${raw.take(400)}",
+                        executionTimeMs = elapsed
+                    )
+                }
+                val json = JSONObject(raw)
+                val compilerErr = json.optString("compiler_error").trim()
+                val programOut = json.optString("program_output")
+                val programErr = json.optString("program_error")
+                val combinedErr = listOf(compilerErr, programErr)
+                    .filter { it.isNotBlank() }
+                    .joinToString("\n")
+
+                ExecutionResult(
+                    stdout = programOut,
+                    stderr = combinedErr,
+                    executionTimeMs = elapsed
+                )
+            }
+        } catch (e: Exception) {
+            ExecutionResult(
+                stderr = "Execution failed: ${e.localizedMessage ?: e.javaClass.simpleName}. Check internet connection or configure a custom Sandbox URL in Settings.",
+                executionTimeMs = System.currentTimeMillis() - startMs
+            )
+        }
+    }
+
     private fun executeRemoteSandbox(
         endpointUrl: String,
         language: CodeLanguage,
         activeFile: ProjectNode,
+        stdin: String,
         startMs: Long
     ): ExecutionResult {
         val normalizedUrl = endpointUrl.trim()
@@ -193,6 +299,9 @@ class ExecutionRepository {
                 put("language", language.sandboxName)
                 put("version", "*")
                 put("code", activeFile.content)
+                if (stdin.isNotEmpty()) {
+                    put("stdin", stdin)
+                }
                 put(
                     "files",
                     JSONArray().put(

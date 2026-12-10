@@ -19,6 +19,7 @@ import com.example.model.ConsoleEntry
 import com.example.model.ConsoleLevel
 import com.example.model.ProjectNode
 import com.example.model.ProjectVersion
+import com.example.model.PythonRunRequest
 import com.example.model.UiState
 import com.example.model.UserProfile
 import com.google.firebase.Firebase
@@ -76,6 +77,8 @@ data class IdeWorkspaceState(
     val isRunningCode: Boolean = false,
     val webPreviewHtml: String? = null,
     val webPreviewNonce: Int = 0,
+    val pythonRunRequest: PythonRunRequest? = null,
+    val stdinText: String = "",
     val consoleEntries: List<ConsoleEntry> = emptyList(),
     val requiresSandboxConfig: Boolean = false,
     val aiMessages: List<AiChatMessage> = emptyList(),
@@ -492,6 +495,10 @@ class IdeViewModel(
         _state.update { it.copy(statusBanner = "Replaced $count occurrence(s).") }
     }
 
+    fun onStdinChanged(text: String) {
+        _state.update { it.copy(stdinText = text) }
+    }
+
     fun runActiveProject(nodes: List<ProjectNode>) {
         val effectiveNodes = nodes.map { node ->
             val buffered = _state.value.editorBuffers[node.id]?.text
@@ -508,6 +515,25 @@ class IdeViewModel(
         val endpointUrl = userProfile.value?.sandboxEndpointUrl?.takeIf { it.isNotBlank() }
             ?: localPrefs.value.sandboxEndpointUrl
 
+        if (lang == CodeLanguage.PYTHON && endpointUrl.isBlank()) {
+            val nextNonce = (_state.value.pythonRunRequest?.nonce ?: 0) + 1
+            _state.update {
+                it.copy(
+                    isRunningCode = true,
+                    isBottomPanelExpanded = true,
+                    bottomPanelTab = BottomPanelTab.CONSOLE,
+                    requiresSandboxConfig = false,
+                    pythonRunRequest = PythonRunRequest(
+                        nonce = nextNonce,
+                        fileName = activeFile.name,
+                        code = activeFile.content
+                    )
+                )
+            }
+            appendConsole(ConsoleLevel.INFO, "Running ${activeFile.name} (Python 3)...")
+            return
+        }
+
         _state.update {
             it.copy(
                 isRunningCode = true,
@@ -518,8 +544,9 @@ class IdeViewModel(
         }
         appendConsole(ConsoleLevel.INFO, "Running ${activeFile.name} (${lang.displayName})...")
 
+        val stdinSnapshot = _state.value.stdinText
         viewModelScope.launch {
-            val result = executionRepository.executeCode(lang, activeFile, effectiveNodes, endpointUrl)
+            val result = executionRepository.executeCode(lang, activeFile, effectiveNodes, endpointUrl, stdinSnapshot)
             _state.update { state ->
                 state.copy(
                     isRunningCode = false,
@@ -536,6 +563,33 @@ class IdeViewModel(
             }
             appendConsole(ConsoleLevel.INFO, "Finished in ${result.executionTimeMs} ms.")
         }
+    }
+
+    fun onPythonStatus(message: String) {
+        if (message.isNotBlank()) {
+            appendConsole(ConsoleLevel.INFO, message)
+        }
+    }
+
+    fun onPythonStdout(text: String) {
+        appendConsole(ConsoleLevel.STDOUT, text)
+    }
+
+    fun onPythonStderr(text: String) {
+        if (text.isNotBlank()) {
+            appendConsole(ConsoleLevel.ERROR, text)
+        }
+    }
+
+    fun onPythonFinished(nonce: Int, elapsedMs: Long) {
+        val currentNonce = _state.value.pythonRunRequest?.nonce
+        if (currentNonce != null && nonce != currentNonce) return
+        _state.update { it.copy(isRunningCode = false) }
+        appendConsole(ConsoleLevel.INFO, "Finished in $elapsedMs ms.")
+    }
+
+    fun cancelRunningCode() {
+        _state.update { it.copy(isRunningCode = false) }
     }
 
     fun appendConsole(level: ConsoleLevel, message: String) {
