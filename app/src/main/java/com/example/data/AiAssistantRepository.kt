@@ -110,7 +110,20 @@ class AiAssistantRepository {
             append(promptText)
         }
 
-        val chatHistory = history.takeLast(8).map { msg ->
+        val validHistory = buildList {
+            var expectedRole = AiRole.USER
+            for (msg in history.filter { !it.isError && it.text.isNotBlank() }) {
+                if (msg.role == expectedRole) {
+                    add(msg)
+                    expectedRole = if (expectedRole == AiRole.USER) AiRole.ASSISTANT else AiRole.USER
+                }
+            }
+            if (isNotEmpty() && last().role == AiRole.USER) {
+                removeAt(lastIndex)
+            }
+        }.takeLast(8)
+
+        val chatHistory = validHistory.map { msg ->
             content(if (msg.role == AiRole.USER) "user" else "model") {
                 text(msg.text)
             }
