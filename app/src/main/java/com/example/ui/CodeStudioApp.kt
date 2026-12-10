@@ -77,19 +77,54 @@ import com.example.ui.components.VersionHistoryDialog
 import com.example.ui.theme.CodeStudioTheme
 import com.example.viewmodel.IdeViewModel
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
 
 @Composable
-fun CodeStudioApp(auth: FirebaseAuth = Firebase.auth) {
+fun CodeStudioApp(auth: FirebaseAuth? = null) {
     val context = LocalContext.current
     val preferencesRepo = remember(context) { PreferencesRepository(context.applicationContext) }
     val localPrefs by preferencesRepo.preferencesFlow.collectAsState(initial = LocalIdePreferences())
-    val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
+    val resolvedAuth = remember(auth, context) {
+        auth ?: if (FirebaseApp.getApps(context).isNotEmpty()) Firebase.auth else null
+    }
 
     CodeStudioTheme(darkTheme = localPrefs.isDarkTheme) {
+        if (resolvedAuth == null) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text(
+                            text = "Firebase Configuration Missing",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        Text(
+                            text = "This APK was built without app/google-services.json. Add GOOGLE_SERVICES_JSON to GitHub Secrets (or include app/google-services.json) and rebuild to enable Google Sign-In, Cloud Sync, and Gemini AI.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+            return@CodeStudioTheme
+        }
+
+        val currentUser by resolvedAuth.authStateFlow().collectAsStateWithLifecycle(initialValue = resolvedAuth.currentUser)
         val user = currentUser
         if (user == null) {
             AuthScreen(onAuthSuccess = {})
