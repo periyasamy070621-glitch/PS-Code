@@ -133,7 +133,7 @@ fun TopIdeBar(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = activeProject?.name ?: "CodeStudio",
+                            text = activeProject?.name ?: "PS Code",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,

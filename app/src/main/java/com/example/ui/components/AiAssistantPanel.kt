@@ -97,7 +97,7 @@ fun AiAssistantPanel(
                 Spacer(Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "CodeStudio AI",
+                        text = "PS Code AI",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )

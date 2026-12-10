@@ -43,7 +43,7 @@ private val TRANSIENT_SERVER_ERROR_PHRASES = listOf(
 class AiAssistantRepository {
     private val sharedSystemInstruction = content {
         text(
-            "You are CodeStudio AI, a senior software engineer inside a mobile VS Code-inspired IDE. " +
+            "You are PS Code AI, a senior software engineer inside a mobile VS Code-inspired IDE. " +
                 "Provide concise, accurate, beginner-friendly coding help. Whenever you write, fix, optimize, or convert code, " +
                 "put the complete runnable code in a single fenced markdown code block (e.g. ```python ... ```) so the user can tap 'Apply to Editor'."
         )

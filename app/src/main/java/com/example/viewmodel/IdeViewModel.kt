@@ -589,7 +589,7 @@ class IdeViewModel(
     fun createFileOrFolder(parentId: String, name: String, isFolder: Boolean) {
         val projectId = _state.value.selectedProjectId ?: return
         val language = if (isFolder) "FOLDER" else CodeLanguage.inferFromFileName(name).name
-        val starter = if (isFolder) "" else "// Created in CodeStudio\n"
+        val starter = if (isFolder) "" else "// Created in PS Code\n"
         viewModelScope.launch {
             val result = repository.createNode(
                 userId = currentUserId,

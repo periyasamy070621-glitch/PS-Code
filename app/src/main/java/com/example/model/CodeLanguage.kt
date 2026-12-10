@@ -27,11 +27,11 @@ enum class CodeLanguage(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeStudio App</title>
+  <title>PS Code App</title>
 </head>
 <body>
   <main class="card">
-    <span class="badge">CodeStudio Live</span>
+    <span class="badge">PS Code Live</span>
     <h1>Build Your Code. Anywhere.</h1>
     <p>Edit HTML, CSS, or JavaScript and tap Run to see instant updates.</p>
     <button id="demoBtn">Run Action</button>
@@ -133,7 +133,7 @@ button {
 const output = document.getElementById("output");
 let clicks = 0;
 
-console.log("CodeStudio JS runtime ready.");
+console.log("PS Code JS runtime ready.");
 
 if (btn && output) {
   btn.addEventListener("click", () => {
@@ -157,7 +157,7 @@ if (btn && output) {
         ),
         starterFileName = "main.py",
         starterCode = """def greet_developer(name: str) -> str:
-    return f"Hello, {name}! Welcome to CodeStudio."
+    return f"Hello, {name}! Welcome to PS Code."
 
 
 def fibonacci(limit: int) -> list[int]:
@@ -185,7 +185,7 @@ if __name__ == "__main__":
         starterFileName = "Main.java",
         starterCode = """public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello from CodeStudio Java!");
+        System.out.println("Hello from PS Code Java!");
         for (int i = 1; i <= 5; i++) {
             System.out.println("Step " + i + ": square = " + (i * i));
         }
@@ -207,7 +207,7 @@ if __name__ == "__main__":
         starterCode = """#include <stdio.h>
 
 int main(void) {
-    printf("Hello from CodeStudio C!\\n");
+    printf("Hello from PS Code C!\\n");
     for (int i = 1; i <= 5; i++) {
         printf("i = %d\\n", i);
     }
@@ -230,7 +230,7 @@ int main(void) {
 #include <vector>
 
 int main() {
-    std::cout << "Hello from CodeStudio C++!" << std::endl;
+    std::cout << "Hello from PS Code C++!" << std::endl;
     std::vector<int> nums = {2, 4, 6, 8};
     for (int n : nums) {
         std::cout << n << " ";
@@ -248,7 +248,7 @@ int main() {
         keywords = listOf("true", "false", "null", "\"name\":", "\"version\":"),
         starterFileName = "config.json",
         starterCode = """{
-  "app": "CodeStudio",
+  "app": "PS Code",
   "version": "1.0.0",
   "features": [
     "syntax-highlighting",

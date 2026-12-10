@@ -53,7 +53,7 @@ class CodeStudioRepository(
             requireUid(uid)
             val userRef = db.collection("users").document(uid)
             val existingUser = userRef.get().await()
-            val safeName = (user.displayName?.takeIf { it.isNotBlank() } ?: "CodeStudio Developer").take(100)
+            val safeName = (user.displayName?.takeIf { it.isNotBlank() } ?: "PS Code Developer").take(100)
             val safeEmail = user.email.orEmpty().take(200)
             val safePhoto = user.photoUrl?.toString().orEmpty().take(500)
 

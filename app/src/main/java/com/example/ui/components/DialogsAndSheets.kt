@@ -67,7 +67,7 @@ fun NewProjectDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New CodeStudio Project") },
+        title = { Text("New PS Code Project") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(

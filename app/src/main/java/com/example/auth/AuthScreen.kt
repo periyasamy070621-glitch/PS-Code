@@ -117,7 +117,7 @@ fun AuthScreen(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.ic_codestudio_logo_1796798263513),
-                    contentDescription = "CodeStudio Logo",
+                    contentDescription = "PS Code Logo",
                     modifier = Modifier
                         .size(48.dp)
                         .clip(RoundedCornerShape(12.dp)),
@@ -149,7 +149,7 @@ fun AuthScreen(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Image(
                         painter = painterResource(id = R.drawable.img_codestudio_hero_1796798264463),
-                        contentDescription = "CodeStudio mobile coding environment preview",
+                        contentDescription = "PS Code mobile coding environment preview",
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(190.dp),
