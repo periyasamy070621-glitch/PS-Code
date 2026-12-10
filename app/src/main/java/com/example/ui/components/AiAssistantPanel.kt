@@ -52,12 +52,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.data.AiAssistantRepository
+import com.example.firebase.getAppCheckDebugToken
 import com.example.model.AiChatMessage
 import com.example.model.AiQuickAction
 import com.example.model.AiRole
@@ -307,10 +309,20 @@ private fun AiMessageBubble(
     onCopyCode: (String) -> Unit,
     onApplyCode: () -> Unit
 ) {
+    val context = LocalContext.current
     val isUser = message.role == AiRole.USER
     val codeBlock = remember(message.text) {
         if (!isUser && !message.isError) AiAssistantRepository.extractFirstCodeBlock(message.text) else null
     }
+    val isAppCheckError = message.isError && (
+        message.text.contains("App Check", ignoreCase = true) ||
+            message.text.contains("token is invalid", ignoreCase = true) ||
+            message.text.contains("403")
+        )
+    val debugToken = remember(isAppCheckError) {
+        if (isAppCheckError) getAppCheckDebugToken(context) else null
+    }
+    var copiedToken by remember { mutableStateOf(false) }
 
     val containerColor = when {
         message.isError -> MaterialTheme.colorScheme.errorContainer
@@ -348,6 +360,33 @@ private fun AiMessageBubble(
                 style = MaterialTheme.typography.bodyMedium,
                 color = textColor
             )
+
+            if (debugToken != null) {
+                Text(
+                    text = "Device Debug Token: $debugToken",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = textColor
+                )
+                OutlinedButton(
+                    onClick = {
+                        onCopyCode(debugToken)
+                        copiedToken = true
+                    },
+                    shape = RoundedCornerShape(8.dp),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                ) {
+                    Icon(
+                        imageVector = if (copiedToken) Icons.Default.Check else Icons.Default.ContentCopy,
+                        contentDescription = null,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = if (copiedToken) "Debug Token Copied" else "Copy Debug Token",
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
+            }
 
             if (codeBlock != null) {
                 Row(
