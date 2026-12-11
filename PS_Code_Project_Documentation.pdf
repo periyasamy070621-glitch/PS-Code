@@ -1,0 +1,291 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R ] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 8254 >>
+stream
+q 0.060 0.110 0.200 rg 0.00 684.00 612.00 108.00 re f Q
+q 0.220 0.580 1.000 rg 0.00 680.00 612.00 4.00 re f Q
+q BT /F2 20.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 50.00 748.00 Tm (PS Code - Mobile Cloud IDE & AI Studio) Tj ET Q
+q BT /F1 11.5 Tf 0.800 0.900 1.000 rg 1 0 0 1 50.00 724.00 Tm (System Architecture, Working Mechanism & Technical Documentation) Tj ET Q
+q BT /F1 9.3 Tf 0.620 0.760 0.920 rg 1 0 0 1 50.00 701.00 Tm (Platform: Android \(Kotlin + Jetpack Compose, Material 3\)  |  Package: com.aistudio.codestudio.qvxkmp) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 642.00 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 642.00 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 649.00 Tm (1. Project Overview) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 625.00 Tm (PS Code is a native Android mobile Integrated Development Environment \(IDE\) inspired by Visual Studio Code. Built) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 611.20 Tm (completely in Kotlin and Jetpack Compose \(Material Design 3\), it allows developers and students to write, organize,) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 597.40 Tm (preview, compile, run, and debug code across 9 programming languages directly on a smartphone, backed by) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 583.60 Tm (real-time Firebase Cloud Sync and Gemini AI coding assistance.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 565.80 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 565.80 Tm (Supported Languages \(9\):) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 191.19 565.80 Tm (HTML, CSS, JavaScript, Python, Java, C, C++, JSON, and SQL.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 549.90 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 549.90 Tm (Application ID & Target:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 180.01 549.90 Tm (com.aistudio.codestudio.qvxkmp | Android minSdk 24, targetSdk 36 \(Edge-to-Edge UI\).) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 534.00 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 534.00 Tm (Core Architecture:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 153.59 534.00 Tm (Clean MVVM \(Model-View-ViewModel\) with Kotlin Coroutines, StateFlow, and Repository) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 520.60 Tm (pattern.) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 490.70 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 490.70 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 497.70 Tm (2. System Architecture \(MVVM Pattern\)) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 473.70 Tm (The application separates UI rendering, state management, backend persistence, and code execution into distinct) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 459.90 Tm (layers inside the com.example package:) Tj ET Q
+q 0.120 0.220 0.380 rg 50.00 426.10 512.00 20.00 re f Q
+q BT /F2 9.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 56.00 433.10 Tm (Layer) Tj ET Q
+q BT /F2 9.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 166.00 433.10 Tm (Key Files / Classes) Tj ET Q
+q BT /F2 9.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 361.00 433.10 Tm (Responsibility) Tj ET Q
+q 0.980 0.990 1.000 rg 50.00 393.50 512.00 32.60 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 393.50 512.00 32.60 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 414.10 Tm (Entry & Security) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 414.10 Tm (MainActivity.kt, AppCheckHelper.kt) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 414.10 Tm (Initializes Firebase App Check before Compose) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 402.30 Tm (UI; launches edge-to-edge CodeStudioApp.) Tj ET Q
+q 0.940 0.960 0.990 rg 50.00 349.10 512.00 44.40 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 349.10 512.00 44.40 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 381.50 Tm (UI Layer \(Compose\)) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 381.50 Tm (CodeStudioApp, TopIdeBar, ExplorerDrawer,) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 369.70 Tm (CodeEditorPane, BottomOutputPanel,) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 357.90 Tm (AiAssistantPanel) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 381.50 Tm (Multi-tab code editor, file explorer drawer, live) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 369.70 Tm (preview/console panel, and AI assistant sheet.) Tj ET Q
+q 0.980 0.990 1.000 rg 50.00 304.70 512.00 44.40 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 304.70 512.00 44.40 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 337.10 Tm (ViewModel & State) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 337.10 Tm (IdeViewModel.kt \(IdeWorkspaceState\)) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 337.10 Tm (Holds StateFlow streams, open file tabs,) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 325.30 Tm (undo/redo stacks, auto-save timers, and run/AI) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 313.50 Tm (jobs.) Tj ET Q
+q 0.940 0.960 0.990 rg 50.00 272.10 512.00 32.60 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 272.10 512.00 32.60 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 292.70 Tm (Data Repositories) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 292.70 Tm (CodeStudioRepository, ExecutionRepository,) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 280.90 Tm (AiAssistantRepository, PreferencesRepository) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 292.70 Tm (Firestore real-time sync, code execution routing,) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 280.90 Tm (Gemini AI streaming, and DataStore prefs.) Tj ET Q
+q 0.980 0.990 1.000 rg 50.00 239.50 512.00 32.60 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 239.50 512.00 32.60 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 260.10 Tm (Authentication) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 166.00 260.10 Tm (GoogleAuthHelper.kt) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 260.10 Tm (Jetpack Credential Manager Google Sign-In) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 361.00 248.30 Tm (integrated with Firebase Authentication.) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 215.50 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 215.50 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 222.50 Tm (3. Authentication & Cloud Workspace Sync) Tj ET Q
+q BT /F2 10.6 Tf 0.120 0.280 0.520 rg 1 0 0 1 50.00 194.50 Tm (3.1 Google Sign-In \(Credential Manager + Firebase Auth\)) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 179.50 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 179.50 Tm (Silent Auto Sign-In:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 158.89 179.50 Tm (On launch, GoogleAuthHelper uses GetGoogleIdOption to sign returning users in automatically.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 163.60 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 163.60 Tm (Interactive Sign-In:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 156.54 163.60 Tm (Tapping 'Sign in with Google' uses GetSignInWithGoogleOption via Jetpack CredentialManager,) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 150.20 Tm (receives a Google ID Token, and exchanges it with FirebaseAuth.signInWithCredential\(\).) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 134.30 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 134.30 Tm (Certificate Safety:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 151.84 134.30 Tm (Resolves default_web_client_id dynamically and reports APK SHA-1 diagnostics if Credential) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 120.90 Tm (Manager cancels due to a signing mismatch.) Tj ET Q
+q 0.78 0.82 0.88 RG 0.6 w 50 42 m 562 42 l S Q
+q BT /F1 8.5 Tf 0.40 0.45 0.52 rg 1 0 0 1 50 28 Tm (PS Code - Android Cloud IDE & Gemini AI Studio) Tj ET Q
+q BT /F1 8.5 Tf 0.40 0.45 0.52 rg 1 0 0 1 510 28 Tm (Page 1 of 3) Tj ET Q
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 9127 >>
+stream
+q BT /F2 9.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 50.00 756.00 Tm (PS Code - Technical Project Documentation) Tj ET Q
+q 0.820 0.850 0.900 RG 0.70 w 50.00 748.00 m 562.00 748.00 l S Q
+q BT /F2 10.6 Tf 0.120 0.280 0.520 rg 1 0 0 1 50.00 722.00 Tm (3.2 Cloud Firestore Database & Version Snapshots) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 707.00 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 707.00 Tm (Real-Time Streams:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 162.38 707.00 Tm (CodeStudioRepository subscribes to users/{uid}/projects, files, and versions using Firestore) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 693.60 Tm (snapshots\(\) Flows so edits sync live across sessions.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 677.70 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 677.70 Tm (Starter Workspaces:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 164.15 677.70 Tm (New users automatically receive 'Starter Web Studio' \(HTML+CSS+JS\) and 'Python) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 664.30 Tm (Algorithms' templates.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 648.40 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 648.40 Tm (Auto-Save & Snapshots:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 183.55 648.40 Tm (Typing updates in-memory buffers immediately and auto-saves to Firestore. Users can) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 635.00 Tm (also create Version Snapshots, restore prior versions, or export/import JSON project bundles.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 619.10 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 619.10 Tm (Local Preferences:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 156.54 619.10 Tm (PreferencesRepository \(Jetpack DataStore\) stores theme mode, editor font size, and custom) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 605.70 Tm (Sandbox URL locally.) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 575.80 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 575.80 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 582.80 Tm (4. Multi-Language Code Editor) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 558.80 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 558.80 Tm (Multi-Tab Workspace:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 171.19 558.80 Tm (Open multiple files across folders in tabs with unsaved dirty indicators and instant switching.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 542.90 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 542.90 Tm (Syntax Highlighting:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 161.82 542.90 Tm (SyntaxHighlighter tokenizes language keywords, strings, comments, numbers, and HTML/XML) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 529.50 Tm (tags with dark and light themes.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 513.60 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 513.60 Tm (Developer Ergonomics:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 178.24 513.60 Tm (Includes line-number gutter, per-file Undo/Redo stacks, Find & Replace bar, and) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 500.20 Tm (language-specific quick keyword chips \(e.g., print\(\), def, #include, SELECT\) for fast mobile typing.) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 470.30 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 470.30 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 477.30 Tm (5. How Code Execution & Live Preview Work) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 453.30 Tm (When the user taps Run, IdeViewModel inspects the active file's language and routes execution to the dedicated) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 439.50 Tm (runtime:) Tj ET Q
+q 0.120 0.220 0.380 rg 50.00 405.70 512.00 20.00 re f Q
+q BT /F2 9.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 56.00 412.70 Tm (Language) Tj ET Q
+q BT /F2 9.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 151.00 412.70 Tm (Execution Engine) Tj ET Q
+q BT /F2 9.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 296.00 412.70 Tm (How It Works) Tj ET Q
+q 0.980 0.990 1.000 rg 50.00 349.50 512.00 56.20 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 349.50 512.00 56.20 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 393.70 Tm (HTML / CSS / JS) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 151.00 393.70 Tm (In-App Android WebView) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 393.70 Tm (ExecutionRepository merges active HTML with all project CSS) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 381.90 Tm (\(<style>\) and JS \(<script>\), injects a CodeStudioBridge script to) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 370.10 Tm (capture console.log/warn/error and runtime errors, and renders) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 358.30 Tm (live.) Tj ET Q
+q 0.940 0.960 0.990 rg 50.00 269.70 512.00 79.80 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 269.70 512.00 79.80 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 337.50 Tm (Python \(.py\)) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 151.00 337.50 Tm (Pyodide v0.26.4 \(WebAssembly\)) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 151.00 325.70 Tm (+ Interactive Console) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 337.50 Tm (Runs CPython inside a persistent headless WebView) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 325.70 Tm (\(SandboxedPythonRunner\). Custom _PsStream streams) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 313.90 Tm (stdout/stderr live via CodeStudioPyBridge. Python's input\(\) calls) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 302.10 Tm (_ps_input\(\) -> JS prompt\(\) -> Android) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 290.30 Tm (WebChromeClient.onJsPrompt, pausing Python cleanly until the) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 278.50 Tm (user submits input in the Console bar.) Tj ET Q
+q 0.980 0.990 1.000 rg 50.00 213.50 512.00 56.20 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 213.50 512.00 56.20 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 257.70 Tm (Java, C, C++) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 151.00 257.70 Tm (Wandbox Cloud Compiler API \(or) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 151.00 245.90 Tm (Custom HTTPS Sandbox\)) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 257.70 Tm (ExecutionRepository queries wandbox.org/api/list.json to select) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 245.90 Tm (OpenJDK / GCC compilers, submits source code + optional Stdin) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 234.10 Tm (to wandbox.org/api/compile.json, and displays compiler errors,) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 222.30 Tm (stdout, and execution time.) Tj ET Q
+q 0.940 0.960 0.990 rg 50.00 169.10 512.00 44.40 re f Q
+q 0.820 0.860 0.920 RG 0.50 w 50.00 169.10 512.00 44.40 re S Q
+q BT /F2 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 56.00 201.50 Tm (JSON & SQL) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 151.00 201.50 Tm (Built-in Local Validator \(+) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 151.00 189.70 Tm (Optional Remote Sandbox\)) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 201.50 Tm (Formats and validates JSON syntax via JSONObject/JSONArray,) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 189.70 Tm (or parses SQL statements locally \(with optional remote HTTPS) Tj ET Q
+q BT /F1 8.8 Tf 0.140 0.160 0.200 rg 1 0 0 1 296.00 177.90 Tm (runner via Settings\).) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 145.10 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 145.10 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 152.10 Tm (6. PS Code AI \(Gemini\) & Firebase App Check) Tj ET Q
+q BT /F2 10.6 Tf 0.120 0.280 0.520 rg 1 0 0 1 50.00 124.10 Tm (6.1 Gemini AI Assistant \(Firebase AI Logic\)) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 109.10 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 109.10 Tm (Primary & Failover Models:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 195.24 109.10 Tm (AiAssistantRepository uses Firebase.ai with gemini-4-hydrogen \(ThinkingLevel.LOW,) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 95.70 Tm (25s timeout\) and automatically fails over to gemini-3.5-flash-lite \(ThinkingLevel.MINIMAL, 35s timeout\) on timeouts) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 82.30 Tm (or transient 429/503 errors.) Tj ET Q
+q 0.78 0.82 0.88 RG 0.6 w 50 42 m 562 42 l S Q
+q BT /F1 8.5 Tf 0.40 0.45 0.52 rg 1 0 0 1 50 28 Tm (PS Code - Android Cloud IDE & Gemini AI Studio) Tj ET Q
+q BT /F1 8.5 Tf 0.40 0.45 0.52 rg 1 0 0 1 510 28 Tm (Page 2 of 3) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6804 >>
+stream
+q BT /F2 9.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 50.00 756.00 Tm (PS Code - Technical Project Documentation) Tj ET Q
+q 0.820 0.850 0.900 RG 0.70 w 50.00 748.00 m 562.00 748.00 l S Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 726.00 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 726.00 Tm (Context-Aware Streaming:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 192.33 726.00 Tm (Each prompt automatically sends the active filename, language, up to 12,000 characters) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 712.60 Tm (of current code, recent console errors, and strictly alternating chat history via sendMessageStream\(\).) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 696.70 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 696.70 Tm (Quick Actions & Apply:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 175.31 696.70 Tm (Includes 6 one-tap actions \(Explain, Find Bugs, Fix Errors, Optimize, To Python, Web UI\).) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 683.30 Tm (Responses with code blocks provide Copy Code and Apply to Editor buttons.) Tj ET Q
+q BT /F2 10.6 Tf 0.120 0.280 0.520 rg 1 0 0 1 50.00 663.40 Tm (6.2 Firebase App Check Protection) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 648.40 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 648.40 Tm (Startup Attestation:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 158.31 648.40 Tm (AppCheckHelper.configureAppCheck\(this, intent\) runs first inside MainActivity.onCreate\(\) before) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 635.00 Tm (any UI or ViewModel initializes.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 619.10 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 619.10 Tm (Debug vs Release Providers:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 205.24 619.10 Tm (Debug builds install DebugAppCheckProviderFactory \(persisting the debug token) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 605.70 Tm (synchronously via SharedPreferences.commit\(\) and exposing a one-tap Copy Debug Token button on 403 errors\).) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 592.30 Tm (Release builds install RecaptchaAppCheckProviderFactory.) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 562.40 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 562.40 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 569.40 Tm (7. Automated APK Build Pipeline \(GitHub Actions\)) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 545.40 Tm (The repository includes .github/workflows/android.yml to build installable Android APKs automatically in the cloud on) Tj ET Q
+q BT /F1 9.8 Tf 0.160 0.180 0.220 rg 1 0 0 1 50.00 531.60 Tm (every push to main or manual trigger:) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 513.80 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 513.80 Tm (Build Environment:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 157.12 513.80 Tm (Runs on ubuntu-latest with JDK 21 \(Temurin\), Gradle cache, and Android SDK 36.1 /) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 500.40 Tm (Build-Tools 36.0.0.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 484.50 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 484.50 Tm (Secrets & Signing:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 155.37 484.50 Tm (Decodes DEBUG_KEYSTORE_BASE64 and GOOGLE_SERVICES_JSON_BASE64 from) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 471.10 Tm (GitHub Secrets so Google Sign-In SHA-1 and Firebase config match.) Tj ET Q
+q BT /F2 9.6 Tf 0.160 0.450 0.880 rg 1 0 0 1 54.00 455.20 Tm (-) Tj ET Q
+q BT /F2 9.6 Tf 0.100 0.140 0.200 rg 1 0 0 1 64.00 455.20 Tm (Artifact Output:) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 138.94 455.20 Tm (Executes ./gradlew --no-daemon assembleDebug and uploads the signed debug APK as the) Tj ET Q
+q BT /F1 9.6 Tf 0.180 0.200 0.240 rg 1 0 0 1 64.00 441.80 Tm (PS-Code-APK artifact for direct mobile installation.) Tj ET Q
+q 0.920 0.950 0.990 rg 50.00 411.90 512.00 24.00 re f Q
+q 0.160 0.450 0.880 rg 50.00 411.90 4.00 24.00 re f Q
+q BT /F2 12.2 Tf 0.080 0.200 0.420 rg 1 0 0 1 62.00 418.90 Tm (8. Quick Summary: How to Explain to Your Sir \(60-Second Pitch\)) Tj ET Q
+q 0.960 0.980 1.000 rg 50.00 221.50 512.00 185.40 re f Q
+q 0.740 0.830 0.950 RG 0.80 w 50.00 221.50 512.00 185.40 re S Q
+q BT /F2 10.4 Tf 0.100 0.280 0.560 rg 1 0 0 1 62.00 390.90 Tm (Key Talking Points for Presentation / Viva) Tj ET Q
+q BT /F2 9.4 Tf 0.160 0.450 0.880 rg 1 0 0 1 62.00 373.90 Tm (>) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 373.90 Tm (1. Goal: PS Code is a mobile VS Code-style Cloud IDE built with Kotlin, Jetpack Compose, and MVVM so students) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 360.50 Tm (can code anywhere on Android.) Tj ET Q
+q BT /F2 9.4 Tf 0.160 0.450 0.880 rg 1 0 0 1 62.00 345.10 Tm (>) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 345.10 Tm (2. Auth & Cloud: Google Sign-In \(Credential Manager\) + Firebase Firestore sync projects, folders, files, and) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 331.70 Tm (version snapshots in real time.) Tj ET Q
+q BT /F2 9.4 Tf 0.160 0.450 0.880 rg 1 0 0 1 62.00 316.30 Tm (>) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 316.30 Tm (3. Multi-Language Execution: Web apps run live in WebView with a JS console bridge; Python runs locally) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 302.90 Tm (on-device using Pyodide \(WebAssembly\) with interactive input\(\) support; Java/C/C++ compile in the cloud via) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 289.50 Tm (Wandbox API.) Tj ET Q
+q BT /F2 9.4 Tf 0.160 0.450 0.880 rg 1 0 0 1 62.00 274.10 Tm (>) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 274.10 Tm (4. AI Assistant: Powered by Gemini \(Firebase AI Logic\) with streaming replies, error context awareness, and) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 260.70 Tm (one-tap 'Apply to Editor'.) Tj ET Q
+q BT /F2 9.4 Tf 0.160 0.450 0.880 rg 1 0 0 1 62.00 245.30 Tm (>) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 245.30 Tm (5. Security & DevOps: Protected by Firebase App Check and per-user Firestore access checks, with automated) Tj ET Q
+q BT /F1 9.4 Tf 0.150 0.180 0.220 rg 1 0 0 1 72.00 231.90 Tm (APK builds via GitHub Actions.) Tj ET Q
+q 0.78 0.82 0.88 RG 0.6 w 50 42 m 562 42 l S Q
+q BT /F1 8.5 Tf 0.40 0.45 0.52 rg 1 0 0 1 50 28 Tm (PS Code - Android Cloud IDE & Gemini AI Studio) Tj ET Q
+q BT /F1 8.5 Tf 0.40 0.45 0.52 rg 1 0 0 1 510 28 Tm (Page 3 of 3) Tj ET Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000136 00000 n 
+0000000233 00000 n 
+0000000335 00000 n 
+0000008641 00000 n 
+0000008777 00000 n 
+0000017956 00000 n 
+0000018092 00000 n 
+0000024948 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+25085
+%%EOF

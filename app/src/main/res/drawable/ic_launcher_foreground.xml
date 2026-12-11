@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ic_codestudio_logo_1796798263513"
+        android:drawable="@drawable/ic_ps_code_launcher"
         android:gravity="center" />
 </layer-list>
