@@ -116,12 +116,12 @@ fun AuthScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.ic_codestudio_logo_1796798263513),
+                    painter = painterResource(id = R.drawable.ic_ps_code_launcher),
                     contentDescription = "PS Code Logo",
                     modifier = Modifier
                         .size(48.dp)
                         .clip(RoundedCornerShape(12.dp)),
-                    contentScale = ContentScale.Crop
+                    contentScale = ContentScale.Fit
                 )
                 Column {
                     Text(
