@@ -238,3 +238,45 @@ test("Owner can create, update, list, and delete projects, files, and immutable 
   await assertSucceeds(verRef.delete());
   await assertSucceeds(projRef.delete());
 });
+
+test("Owner can create projects and files for all 18 compilers and editors while invalid languages fail", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const created = new Date(Date.now() - 10000);
+  const newLangs = ["R", "CSHARP", "TYPESCRIPT", "GO", "RUST", "SCALA", "DART", "RUBY", "PHP", "SWIFT", "REACT"];
+
+  for (const lang of newLangs) {
+    const pRef = aliceDb.collection("users").doc(ALICE_UID).collection("projects").doc(`proj_${lang}`);
+    await assertSucceeds(
+      pRef.set({
+        userId: ALICE_UID,
+        name: `${lang} Workspace`,
+        primaryLanguage: lang,
+        createdAt: created,
+        updatedAt: created,
+      })
+    );
+    await assertSucceeds(
+      pRef.collection("files").doc(`file_${lang}`).set({
+        userId: ALICE_UID,
+        projectId: `proj_${lang}`,
+        parentId: "",
+        name: `main.${lang.toLowerCase()}`,
+        folder: false,
+        language: lang,
+        content: "// test",
+        createdAt: created,
+        updatedAt: created,
+      })
+    );
+  }
+
+  await assertFails(
+    aliceDb.collection("users").doc(ALICE_UID).collection("projects").doc("proj_invalid").set({
+      userId: ALICE_UID,
+      name: "Invalid",
+      primaryLanguage: "BRAINFUCK",
+      createdAt: created,
+      updatedAt: created,
+    })
+  );
+});

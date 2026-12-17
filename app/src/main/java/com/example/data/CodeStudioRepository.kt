@@ -114,7 +114,7 @@ class CodeStudioRepository(
         listOf(
             Triple(CodeLanguage.HTML.starterFileName, CodeLanguage.HTML.name, CodeLanguage.HTML.starterCode),
             Triple(CodeLanguage.CSS.starterFileName, CodeLanguage.CSS.name, CodeLanguage.CSS.starterCode),
-            Triple(CodeLanguage.JAVASCRIPT.starterFileName, CodeLanguage.JAVASCRIPT.name, CodeLanguage.JAVASCRIPT.starterCode)
+            Triple("app.js", CodeLanguage.JAVASCRIPT.name, WEB_STARTER_JS)
         ).forEach { (fileName, lang, content) ->
             webProjectRef.collection("files").document().set(
                 mapOf(
@@ -242,36 +242,60 @@ class CodeStudioRepository(
                 )
             ).await()
 
-            if (primaryLanguage == CodeLanguage.HTML) {
-                listOf(CodeLanguage.HTML, CodeLanguage.CSS, CodeLanguage.JAVASCRIPT).forEach { lang ->
+            when (primaryLanguage) {
+                CodeLanguage.HTML -> {
+                    listOf(
+                        Triple(CodeLanguage.HTML.starterFileName, CodeLanguage.HTML.name, CodeLanguage.HTML.starterCode),
+                        Triple(CodeLanguage.CSS.starterFileName, CodeLanguage.CSS.name, CodeLanguage.CSS.starterCode),
+                        Triple("app.js", CodeLanguage.JAVASCRIPT.name, WEB_STARTER_JS)
+                    ).forEach { (fileName, langName, content) ->
+                        projRef.collection("files").document().set(
+                            mapOf(
+                                "userId" to userId,
+                                "projectId" to projRef.id,
+                                "parentId" to "",
+                                "name" to fileName,
+                                "folder" to false,
+                                "language" to langName,
+                                "content" to content,
+                                "createdAt" to FieldValue.serverTimestamp(),
+                                "updatedAt" to FieldValue.serverTimestamp()
+                            )
+                        ).await()
+                    }
+                }
+                CodeLanguage.REACT -> {
+                    listOf(CodeLanguage.REACT, CodeLanguage.CSS).forEach { lang ->
+                        projRef.collection("files").document().set(
+                            mapOf(
+                                "userId" to userId,
+                                "projectId" to projRef.id,
+                                "parentId" to "",
+                                "name" to lang.starterFileName,
+                                "folder" to false,
+                                "language" to lang.name,
+                                "content" to lang.starterCode,
+                                "createdAt" to FieldValue.serverTimestamp(),
+                                "updatedAt" to FieldValue.serverTimestamp()
+                            )
+                        ).await()
+                    }
+                }
+                else -> {
                     projRef.collection("files").document().set(
                         mapOf(
                             "userId" to userId,
                             "projectId" to projRef.id,
                             "parentId" to "",
-                            "name" to lang.starterFileName,
+                            "name" to primaryLanguage.starterFileName,
                             "folder" to false,
-                            "language" to lang.name,
-                            "content" to lang.starterCode,
+                            "language" to primaryLanguage.name,
+                            "content" to primaryLanguage.starterCode,
                             "createdAt" to FieldValue.serverTimestamp(),
                             "updatedAt" to FieldValue.serverTimestamp()
                         )
                     ).await()
                 }
-            } else {
-                projRef.collection("files").document().set(
-                    mapOf(
-                        "userId" to userId,
-                        "projectId" to projRef.id,
-                        "parentId" to "",
-                        "name" to primaryLanguage.starterFileName,
-                        "folder" to false,
-                        "language" to primaryLanguage.name,
-                        "content" to primaryLanguage.starterCode,
-                        "createdAt" to FieldValue.serverTimestamp(),
-                        "updatedAt" to FieldValue.serverTimestamp()
-                    )
-                ).await()
             }
             Result.success(projRef.id)
         } catch (e: CancellationException) {
@@ -656,5 +680,21 @@ class CodeStudioRepository(
         if (exceptionToLog != null && auth.currentUser?.uid == expectedUid) {
             handleFirestoreError(exceptionToLog, op, path)
         }
+    }
+
+    companion object {
+        private val WEB_STARTER_JS = """
+            const btn = document.getElementById("demoBtn");
+            const out = document.getElementById("output");
+            let clicks = 0;
+
+            if (btn && out) {
+              btn.addEventListener("click", () => {
+                clicks += 1;
+                out.textContent = "Action executed " + clicks + " time(s)!";
+                console.log("Demo button clicked:", clicks);
+              });
+            }
+        """.trimIndent()
     }
 }

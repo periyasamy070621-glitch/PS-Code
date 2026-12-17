@@ -243,6 +243,7 @@ class IdeViewModel(
             var nextActive = current.activeFileId?.takeIf { it in validFileIds }
             if (cleanedTabs.isEmpty() && validFileIds.isNotEmpty()) {
                 val starter = nodes.firstOrNull { !it.folder && it.name.equals("index.html", true) }
+                    ?: nodes.firstOrNull { !it.folder && it.name.equals("App.jsx", true) }
                     ?: nodes.firstOrNull { !it.folder }
                 if (starter != null) {
                     cleanedTabs.add(starter.id)
@@ -274,6 +275,26 @@ class IdeViewModel(
                 webPreviewHtml = null,
                 consoleEntries = emptyList(),
                 saveStatus = SaveStatus.SAVED
+            )
+        }
+    }
+
+    fun openCompilerWorkspace(language: CodeLanguage, projects: List<CodeProject>) {
+        val exactTitleMatch = projects.firstOrNull {
+            it.name.equals(language.compilerTitle, ignoreCase = true)
+        }
+        val languageMatch = projects.firstOrNull {
+            it.primaryLanguage.equals(language.name, ignoreCase = true)
+        }
+        val target = exactTitleMatch ?: languageMatch
+        if (target != null) {
+            selectProject(target.id)
+            _state.update { it.copy(statusBanner = "Opened ${language.compilerTitle}") }
+        } else {
+            createProject(
+                name = language.compilerTitle,
+                description = "${language.displayName} workspace",
+                language = language
             )
         }
     }
@@ -534,11 +555,12 @@ class IdeViewModel(
             return
         }
 
+        val useWebPreview = isWebPreviewContext(lang, effectiveNodes)
         _state.update {
             it.copy(
                 isRunningCode = true,
                 isBottomPanelExpanded = true,
-                bottomPanelTab = if (lang.isWebPreviewable) BottomPanelTab.PREVIEW else BottomPanelTab.CONSOLE,
+                bottomPanelTab = if (useWebPreview) BottomPanelTab.PREVIEW else BottomPanelTab.CONSOLE,
                 requiresSandboxConfig = false
             )
         }
@@ -640,10 +662,27 @@ class IdeViewModel(
         }
     }
 
+    fun isWebPreviewContext(lang: CodeLanguage, nodes: List<ProjectNode>): Boolean {
+        return when (lang) {
+            CodeLanguage.HTML, CodeLanguage.CSS, CodeLanguage.REACT -> true
+            CodeLanguage.JAVASCRIPT -> nodes.any {
+                !it.folder && (it.resolvedLanguage() == CodeLanguage.HTML || it.resolvedLanguage() == CodeLanguage.REACT)
+            }
+            else -> false
+        }
+    }
+
     fun createFileOrFolder(parentId: String, name: String, isFolder: Boolean) {
         val projectId = _state.value.selectedProjectId ?: return
-        val language = if (isFolder) "FOLDER" else CodeLanguage.inferFromFileName(name).name
-        val starter = if (isFolder) "" else "// Created in PS Code\n"
+        val resolvedLang = CodeLanguage.inferFromFileName(name)
+        val language = if (isFolder) "FOLDER" else resolvedLang.name
+        val starter = when {
+            isFolder -> ""
+            resolvedLang in listOf(CodeLanguage.PYTHON, CodeLanguage.R, CodeLanguage.RUBY) -> "# Created in PS Code\n"
+            resolvedLang == CodeLanguage.SQL -> "-- Created in PS Code\n"
+            resolvedLang == CodeLanguage.HTML -> "<!-- Created in PS Code -->\n"
+            else -> "// Created in PS Code\n"
+        }
         viewModelScope.launch {
             val result = repository.createNode(
                 userId = currentUserId,

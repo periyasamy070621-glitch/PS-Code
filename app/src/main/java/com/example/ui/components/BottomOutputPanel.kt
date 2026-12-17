@@ -92,6 +92,7 @@ fun BottomOutputPanel(
     isExpanded: Boolean,
     activeTab: BottomPanelTab,
     activeLanguage: CodeLanguage?,
+    isWebPreviewContext: Boolean = activeLanguage?.isWebPreviewable == true,
     isRunningCode: Boolean,
     webPreviewHtml: String?,
     webPreviewNonce: Int,
@@ -210,12 +211,15 @@ fun BottomOutputPanel(
                     }
                 }
                 if (isExpanded && activeTab == BottomPanelTab.CONSOLE) {
-                    if (activeLanguage in listOf(CodeLanguage.C, CodeLanguage.CPP, CodeLanguage.JAVA)) {
+                    val supportsStdin = activeLanguage != null &&
+                        !isWebPreviewContext &&
+                        activeLanguage != CodeLanguage.PYTHON &&
+                        activeLanguage != CodeLanguage.SQL &&
+                        activeLanguage != CodeLanguage.JSON
+                    if (supportsStdin) {
                         IconButton(
                             onClick = { showStdinBox = !showStdinBox },
-                            modifier = Modifier
-                                .size(36.dp)
-                                .testTag("toggle_stdin_button")
+                            modifier = Modifier.testTag("toggle_stdin_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Input,
@@ -294,17 +298,17 @@ fun BottomOutputPanel(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
-                                    val msg = if (activeLanguage != null && !activeLanguage.isWebPreviewable) {
-                                        "${activeLanguage.displayName} programs execute in the Console tab (with live output & input() prompts)."
+                                    val msg = if (activeLanguage != null && !isWebPreviewContext) {
+                                        "${activeLanguage.compilerTitle} executes in the Console tab with live output."
                                     } else {
-                                        "Tap Run on an HTML, CSS, or JavaScript file to launch the sandboxed live preview."
+                                        "Tap Run on an HTML/CSS or React file to launch the live preview."
                                     }
                                     Text(
                                         text = msg,
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
-                                    if (activeLanguage != null && !activeLanguage.isWebPreviewable) {
+                                    if (activeLanguage != null && !isWebPreviewContext) {
                                         Spacer(Modifier.height(12.dp))
                                         Button(onClick = { onSelectTab(BottomPanelTab.CONSOLE) }) {
                                             Icon(Icons.Default.Terminal, null, modifier = Modifier.size(16.dp))
@@ -337,7 +341,7 @@ fun BottomOutputPanel(
                                         OutlinedTextField(
                                             value = stdinText,
                                             onValueChange = onStdinChange,
-                                            label = { Text("Program Stdin (for C / C++ / Java)") },
+                                            label = { Text("Program Stdin (optional input before Run)") },
                                             placeholder = { Text("Optional lines sent to stdin before Run") },
                                             textStyle = TextStyle(
                                                 fontFamily = JetBrainsMonoFontFamily,
@@ -616,7 +620,7 @@ private fun SandboxedWebPreview(
             val currentKey = "$nonce:${htmlDocument.hashCode()}"
             if (currentKey != lastLoadedKey) {
                 lastLoadedKey = currentKey
-                webView.loadDataWithBaseURL(null, htmlDocument, "text/html", "UTF-8", null)
+                webView.loadDataWithBaseURL("https://pscode.local/", htmlDocument, "text/html", "UTF-8", null)
             }
         }
     )

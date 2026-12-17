@@ -98,11 +98,11 @@ fun NewProjectDialog(
                         .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    CodeLanguage.entries.forEach { lang ->
+                    CodeLanguage.ideCatalog.forEach { lang ->
                         FilterChip(
                             selected = selectedLanguage == lang,
                             onClick = { selectedLanguage = lang },
-                            label = { Text(lang.displayName) }
+                            label = { Text(lang.compilerTitle) }
                         )
                     }
                 }
@@ -366,7 +366,7 @@ fun IdeSettingsDialog(
                     label = { Text("Custom Sandbox API URL (Optional)") },
                     placeholder = { Text("https://your-runner.example.com/execute") },
                     supportingText = {
-                        Text("Optional: Leave blank to use the built-in Python 3 engine (supports input()) and C/C++/Java cloud compiler. Or enter your own FastAPI / Piston endpoint.")
+                        Text("Optional: Leave blank to use the built-in Python 3, SQL, HTML/React, and cloud compiler engines for all 18 languages, or enter your own FastAPI / Piston endpoint.")
                     },
                     singleLine = true,
                     modifier = Modifier

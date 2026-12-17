@@ -17,13 +17,30 @@ object SyntaxHighlighter {
             "def", "class", "import", "from", "as", "return", "if", "elif", "else",
             "for", "while", "in", "not", "and", "or", "is", "try", "except",
             "finally", "with", "lambda", "yield", "pass", "break", "continue",
-            "True", "False", "None", "async", "await", "print", "len", "range"
+            "True", "False", "None", "async", "await", "print", "input", "len", "range"
+        ),
+        CodeLanguage.R to setOf(
+            "function", "return", "if", "else", "for", "while", "repeat", "in",
+            "next", "break", "TRUE", "FALSE", "NULL", "NA", "Inf", "NaN",
+            "library", "require", "cat", "print", "c", "sum", "mean"
         ),
         CodeLanguage.JAVASCRIPT to setOf(
             "const", "let", "var", "function", "return", "if", "else", "for",
             "while", "switch", "case", "break", "continue", "try", "catch",
             "finally", "async", "await", "import", "export", "default", "new",
             "class", "extends", "true", "false", "null", "undefined", "console"
+        ),
+        CodeLanguage.TYPESCRIPT to setOf(
+            "interface", "type", "enum", "implements", "const", "let", "var",
+            "function", "return", "if", "else", "for", "while", "switch", "case",
+            "try", "catch", "async", "await", "import", "export", "default",
+            "new", "class", "extends", "string", "number", "boolean", "any",
+            "void", "true", "false", "null", "undefined", "console"
+        ),
+        CodeLanguage.REACT to setOf(
+            "const", "let", "var", "function", "return", "if", "else", "for",
+            "import", "export", "default", "from", "true", "false", "null",
+            "React", "useState", "useEffect", "useMemo", "useRef", "className", "onClick"
         ),
         CodeLanguage.JAVA to setOf(
             "public", "private", "protected", "class", "interface", "extends",
@@ -44,6 +61,48 @@ object SyntaxHighlighter {
             "return", "if", "else", "for", "while", "switch", "case", "new",
             "delete", "const", "virtual", "override", "template", "typename",
             "true", "false", "nullptr", "std", "cout", "endl", "vector", "string"
+        ),
+        CodeLanguage.CSHARP to setOf(
+            "using", "namespace", "class", "struct", "interface", "public", "private",
+            "protected", "static", "void", "return", "if", "else", "for", "foreach",
+            "while", "switch", "case", "new", "var", "int", "string", "bool",
+            "double", "true", "false", "null", "async", "await", "System", "Console"
+        ),
+        CodeLanguage.GO to setOf(
+            "package", "import", "func", "return", "var", "const", "type", "struct",
+            "interface", "if", "else", "for", "range", "switch", "case", "default",
+            "go", "defer", "chan", "select", "make", "len", "true", "false", "nil", "fmt"
+        ),
+        CodeLanguage.RUST to setOf(
+            "fn", "let", "mut", "const", "static", "struct", "enum", "impl", "trait",
+            "pub", "use", "mod", "match", "if", "else", "for", "in", "while", "loop",
+            "return", "true", "false", "Some", "None", "Ok", "Err", "i32", "u32", "String"
+        ),
+        CodeLanguage.SCALA to setOf(
+            "object", "class", "case", "trait", "extends", "with", "def", "val", "var",
+            "if", "else", "for", "yield", "match", "return", "import", "package",
+            "true", "false", "null", "Unit", "Int", "String", "Array", "println"
+        ),
+        CodeLanguage.DART to setOf(
+            "void", "main", "var", "final", "const", "class", "extends", "implements",
+            "if", "else", "for", "in", "while", "switch", "case", "return", "import",
+            "async", "await", "Future", "int", "double", "String", "bool", "List", "Map",
+            "true", "false", "null", "print"
+        ),
+        CodeLanguage.RUBY to setOf(
+            "def", "end", "class", "module", "if", "elsif", "else", "unless", "case",
+            "when", "while", "until", "for", "in", "do", "begin", "rescue", "ensure",
+            "return", "yield", "true", "false", "nil", "puts", "print", "require"
+        ),
+        CodeLanguage.PHP to setOf(
+            "echo", "print", "function", "return", "class", "public", "private",
+            "protected", "static", "if", "elseif", "else", "for", "foreach", "as",
+            "while", "switch", "case", "new", "try", "catch", "array", "true", "false", "null"
+        ),
+        CodeLanguage.SWIFT to setOf(
+            "let", "var", "func", "return", "struct", "class", "enum", "protocol",
+            "extension", "if", "else", "guard", "for", "in", "while", "switch", "case",
+            "import", "true", "false", "nil", "Int", "Double", "String", "Bool", "print"
         ),
         CodeLanguage.SQL to setOf(
             "SELECT", "FROM", "WHERE", "INSERT", "INTO", "VALUES", "UPDATE", "SET",
@@ -134,6 +193,15 @@ object SyntaxHighlighter {
                         }
                     }
                 }
+                if (language == CodeLanguage.REACT) {
+                    Regex("</?[A-Za-z0-9]+|/?\\s*>").findAll(code).forEach { match ->
+                        builder.addStyle(
+                            SpanStyle(color = palette.typeOrTag, fontWeight = FontWeight.Medium),
+                            match.range.first,
+                            match.range.last + 1
+                        )
+                    }
+                }
                 // Preprocessor directives for C / C++
                 if (language == CodeLanguage.C || language == CodeLanguage.CPP) {
                     Regex("#[a-zA-Z_]+").findAll(code).forEach { match ->
@@ -170,7 +238,8 @@ object SyntaxHighlighter {
 
         // Comments (override everything inside comments)
         val commentPatterns = when (language) {
-            CodeLanguage.PYTHON -> listOf(Regex("#[^\\n]*"))
+            CodeLanguage.PYTHON, CodeLanguage.R, CodeLanguage.RUBY -> listOf(Regex("#[^\\n]*"))
+            CodeLanguage.PHP -> listOf(Regex("//[^\\n]*"), Regex("#[^\\n]*"), Regex("/\\*[\\s\\S]*?\\*/"))
             CodeLanguage.SQL -> listOf(Regex("--[^\\n]*"), Regex("/\\*[\\s\\S]*?\\*/"))
             CodeLanguage.HTML -> listOf(Regex("<!--[\\s\\S]*?-->"))
             CodeLanguage.CSS -> listOf(Regex("/\\*[\\s\\S]*?\\*/"))
@@ -210,10 +279,10 @@ object SyntaxHighlighter {
                 code
             }
         }
-        if (language == CodeLanguage.PYTHON) {
+        if (language == CodeLanguage.PYTHON || language == CodeLanguage.RUBY) {
             return code.lines().joinToString("\n") { it.trimEnd() }
         }
-        // Brace-based auto-indentation for JS, CSS, Java, C, C++
+        // Brace-based auto-indentation for C-family, JS/TS/React, Go, Rust, Scala, Dart, PHP, Swift, CSS
         var indent = 0
         val out = mutableListOf<String>()
         code.lines().forEach { rawLine ->

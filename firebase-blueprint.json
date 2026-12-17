@@ -66,7 +66,11 @@
         },
         "primaryLanguage": {
           "type": "string",
-          "enum": ["HTML", "CSS", "JAVASCRIPT", "PYTHON", "JAVA", "C", "CPP", "JSON", "SQL"],
+          "enum": [
+            "HTML", "CSS", "JAVASCRIPT", "PYTHON", "R", "JAVA", "C", "CPP",
+            "CSHARP", "TYPESCRIPT", "GO", "RUST", "SCALA", "DART", "RUBY",
+            "PHP", "SWIFT", "REACT", "JSON", "SQL"
+          ],
           "description": "Primary project language."
         },
         "createdAt": {
@@ -109,7 +113,11 @@
         },
         "language": {
           "type": "string",
-          "enum": ["HTML", "CSS", "JAVASCRIPT", "PYTHON", "JAVA", "C", "CPP", "JSON", "SQL", "FOLDER"],
+          "enum": [
+            "HTML", "CSS", "JAVASCRIPT", "PYTHON", "R", "JAVA", "C", "CPP",
+            "CSHARP", "TYPESCRIPT", "GO", "RUST", "SCALA", "DART", "RUBY",
+            "PHP", "SWIFT", "REACT", "JSON", "SQL", "FOLDER"
+          ],
           "description": "Syntax language identifier."
         },
         "content": {

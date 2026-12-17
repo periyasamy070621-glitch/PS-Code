@@ -28,7 +28,11 @@ service cloud.firestore {
     }
 
     function isValidLanguage(lang) {
-      return lang in ['HTML', 'CSS', 'JAVASCRIPT', 'PYTHON', 'JAVA', 'C', 'CPP', 'JSON', 'SQL'];
+      return lang in [
+        'HTML', 'CSS', 'JAVASCRIPT', 'PYTHON', 'R', 'JAVA', 'C', 'CPP',
+        'CSHARP', 'TYPESCRIPT', 'GO', 'RUST', 'SCALA', 'DART', 'RUBY',
+        'PHP', 'SWIFT', 'REACT', 'JSON', 'SQL'
+      ];
     }
 
     function isValidNodeLanguage(lang) {

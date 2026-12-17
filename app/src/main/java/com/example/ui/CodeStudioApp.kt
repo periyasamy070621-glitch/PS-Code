@@ -280,6 +280,7 @@ private fun IdeWorkspaceScreen(
                                 files = files,
                                 activeFileId = state.activeFileId,
                                 onSelectProject = { viewModel.selectProject(it) },
+                                onSelectCompiler = { lang -> viewModel.openCompilerWorkspace(lang, projects) },
                                 onNewProjectClick = { showNewProjectDialog = true },
                                 onDeleteProjectClick = { viewModel.deleteProject(it.id) },
                                 onOpenFile = { viewModel.openFileTab(it) },
@@ -365,6 +366,9 @@ private fun IdeWorkspaceScreen(
                                 isExpanded = state.isBottomPanelExpanded,
                                 activeTab = state.bottomPanelTab,
                                 activeLanguage = activeFile?.resolvedLanguage(),
+                                isWebPreviewContext = activeFile?.let {
+                                    viewModel.isWebPreviewContext(it.resolvedLanguage(), files)
+                                } ?: false,
                                 isRunningCode = state.isRunningCode,
                                 webPreviewHtml = state.webPreviewHtml,
                                 webPreviewNonce = state.webPreviewNonce,
@@ -426,6 +430,10 @@ private fun IdeWorkspaceScreen(
                                 activeFileId = state.activeFileId,
                                 onSelectProject = {
                                     viewModel.selectProject(it)
+                                    scope.launch { drawerState.close() }
+                                },
+                                onSelectCompiler = { lang ->
+                                    viewModel.openCompilerWorkspace(lang, projects)
                                     scope.launch { drawerState.close() }
                                 },
                                 onNewProjectClick = { showNewProjectDialog = true },
